@@ -1,0 +1,11 @@
+{
+  "name": "SHAMS - مساعد مشروع الثلاثية",
+  "short_name": "SHAMS",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "المساعد الشخصي لمتابعة مراسلات مشروع قُداة والمهند وتيودور"
+}

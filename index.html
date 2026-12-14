@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>SHAMS | مساعد مشروع الثلاثية</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--gold:#d9b45b;--muted:#aab7c9;--white:#f7f8fb;--line:#2b3b52}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111d30,#080d17 70%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:25px 20px 18px;background:#101827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.brand{display:flex;align-items:center;gap:12px}.sun{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffe7a0 0 24%,#d9b45b 25% 42%,#78551b 43% 48%,transparent 50%);color:#1a1b20;font-size:23px}
+h1{font-size:23px;margin:0;letter-spacing:2px;color:var(--gold)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:18px 15px 90px}.welcome{padding:18px;border:1px solid #5b4a29;background:linear-gradient(130deg,#26334a,#172235);border-radius:18px;margin-bottom:16px}
+.welcome h2{font-size:19px;margin:0 0 7px}.welcome p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:15px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{display:block;font-size:25px;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+h3{font-size:16px;margin:0 0 13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.tag{font-size:11px;border-radius:20px;padding:5px 9px;background:#26364b;color:#d8e3f1;white-space:nowrap}.tag.good{background:#173e35;color:#9de0c6}.tag.wait{background:#493b20;color:#f2d38b}
+button{border:0;border-radius:11px;padding:12px 15px;font:inherit;font-weight:650;cursor:pointer;background:var(--gold);color:#171717;width:100%;margin-top:10px}
+button.secondary{background:#26364b;color:#f3f5f8;border:1px solid #40536d}
+.small{font-size:12px;color:var(--muted);line-height:1.7}.email{direction:ltr;text-align:left;display:block;overflow-wrap:anywhere;color:#f0d58e}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101827;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:3}
+nav a{color:var(--muted);font-size:11px;text-decoration:none;text-align:center}nav a span{display:block;font-size:19px;margin-bottom:3px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1726;color:white;font:inherit;margin:7px 0}
+footer{text-align:center;color:#718198;font-size:11px;padding:22px}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="sun">☼</div><div><h1>SHAMS</h1><div class="sub">المساعد الشخصي لمشروع الثلاثية</div></div></div></header>
+<main>
+<div class="welcome"><h2>مرحباً بك في شمس</h2><p>مركز متابعة المراسلات المهنية الخاصة بمشروع قُداة – المهند – تيودور. هذه نسخة الواجهة الأولية؛ لم يتم ربط Gmail بعد.</p></div>
+<div class="grid">
+<div class="stat"><b id="inboxCount">—</b><span>رسائل Gmail</span></div>
+<div class="stat"><b id="positiveCount">0</b><span>ردود إيجابية مسجلة</span></div>
+<div class="stat"><b id="ndaCount">0</b><span>طلبات NDA</span></div>
+<div class="stat"><b id="meetCount">0</b><span>اجتماعات Google Meet</span></div>
+</div>
+<section><h3>حالة المراسلات</h3>
+<div class="row"><span>ردود إيجابية</span><span class="tag good">تحتاج متابعة</span></div>
+<div class="row"><span>ردود سلبية</span><span class="tag">مؤرشفة</span></div>
+<div class="row"><span>بانتظار الرد</span><span class="tag wait">قيد الانتظار</span></div>
+<p class="small">ستُحدّث هذه المؤشرات تلقائياً بعد إعداد الربط الآمن بحساب Gmail.</p></section>
+<section><h3>الجهات والشركات</h3><p class="small">سجل موحّد للجهات التي تم التواصل معها، مع حالة كل جهة وآخر مراسلة.</p>
+<input id="company" placeholder="اسم الشركة أو الجهة">
+<input id="status" placeholder="الحالة: بانتظار الرد / إيجابي / سلبي">
+<button onclick="addCompany()">إضافة جهة إلى السجل</button>
+<div id="companies"></div></section>
+<section><h3>ربط البريد الإلكتروني</h3>
+<span class="email">rouischemseddine@gmail.com</span>
+<p class="small">لم يُطلب منك إدخال كلمة مرور Gmail هنا. سنضيف تسجيل الدخول الرسمي من Google عبر OAuth بعد إعداد مشروع Google Cloud والتحقق من الصلاحيات.</p>
+<button class="secondary" onclick="alert('سيُفعّل ربط Google بعد إعداد OAuth الآمن. لا تدخل كلمة مرورك في هذه النسخة.')">إعداد ربط Gmail — غير مفعّل بعد</button></section>
+<section><h3>اللغات</h3><div class="row"><span>واجهة التطبيق</span><span class="tag good">العربية</span></div><div class="row"><span>محتوى الرسائل</span><span class="tag">العربية · English · Français</span></div><p class="small">ميزة الترجمة ستُضاف في مرحلة ربط البريد.</p></section>
+<footer>SHAMS · QUDAT Trilogy Project · نسخة أولية</footer>
+</main>
+<nav><a href="#"><span>⌂</span>الرئيسية</a><a href="#companies"><span>▤</span>الجهات</a><a href="#mail"><span>✉</span>البريد</a><a href="#settings"><span>⚙</span>الإعدادات</a></nav>
+<script>
+const key='shams_companies_v1';
+function render(){let arr=JSON.parse(localStorage.getItem(key)||'[]');document.getElementById('companies').innerHTML=arr.map(x=>`<div class="row"><span>${escapeHtml(x.name)}</span><span class="tag">${escapeHtml(x.status)}</span></div>`).join('');}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addCompany(){let n=document.getElementById('company').value.trim(),s=document.getElementById('status').value.trim()||'بانتظار الرد';if(!n){alert('اكتب اسم الجهة أولاً');return;}let a=JSON.parse(localStorage.getItem(key)||'[]');a.unshift({name:n,status:s});localStorage.setItem(key,JSON.stringify(a));document.getElementById('company').value='';document.getElementById('status').value='';render();}
+render();
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
