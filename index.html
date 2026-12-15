@@ -6,8 +6,6 @@
 <meta name="theme-color" content="#101827">
 <title>SHAMS | مساعد مشروع الثلاثية</title>
 <link rel="manifest" href="manifest.json">
-  <meta http-equiv="refresh" content="0; url=">
-
 <style>
 :root{--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--gold:#d9b45b;--muted:#aab7c9;--white:#f7f8fb;--line:#2b3b52}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111d30,#080d17 70%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -45,19 +43,19 @@ footer{text-align:center;color:#718198;font-size:11px;padding:22px}
 <div class="row"><span>ردود سلبية</span><span class="tag">مؤرشفة</span></div>
 <div class="row"><span>بانتظار الرد</span><span class="tag wait">قيد الانتظار</span></div>
 <p class="small">ستُحدّث هذه المؤشرات تلقائياً بعد إعداد الربط الآمن بحساب Gmail.</p></section>
-<section><h3>الجهات والشركات</h3><p class="small">سجل موحّد للجهات التي تم التواصل معها، مع حالة كل جهة وآخر مراسلة.</p>
+<section id="companies-sec"><h3>الجهات والشركات</h3><p class="small">سجل موحّد للجهات التي تم التواصل معها، مع حالة كل جهة وآخر مراسلة.</p>
 <input id="company" placeholder="اسم الشركة أو الجهة">
 <input id="status" placeholder="الحالة: بانتظار الرد / إيجابي / سلبي">
 <button onclick="addCompany()">إضافة جهة إلى السجل</button>
 <div id="companies"></div></section>
-<section><h3>ربط البريد الإلكتروني</h3>
+<section id="mail"><h3>ربط البريد الإلكتروني</h3>
 <span class="email">rouischemseddine@gmail.com</span>
 <p class="small">لم يُطلب منك إدخال كلمة مرور Gmail هنا. سنضيف تسجيل الدخول الرسمي من Google عبر OAuth بعد إعداد مشروع Google Cloud والتحقق من الصلاحيات.</p>
 <button class="secondary" onclick="alert('سيُفعّل ربط Google بعد إعداد OAuth الآمن. لا تدخل كلمة مرورك في هذه النسخة.')">إعداد ربط Gmail — غير مفعّل بعد</button></section>
-<section><h3>اللغات</h3><div class="row"><span>واجهة التطبيق</span><span class="tag good">العربية</span></div><div class="row"><span>محتوى الرسائل</span><span class="tag">العربية · English · Français</span></div><p class="small">ميزة الترجمة ستُضاف في مرحلة ربط البريد.</p></section>
+<section id="settings"><h3>اللغات</h3><div class="row"><span>واجهة التطبيق</span><span class="tag good">العربية</span></div><div class="row"><span>محتوى الرسائل</span><span class="tag">العربية · English · Français</span></div><p class="small">ميزة الترجمة ستُضاف في مرحلة ربط البريد.</p></section>
 <footer>SHAMS · QUDAT Trilogy Project · نسخة أولية</footer>
 </main>
-<nav><a href="#"><span>⌂</span>الرئيسية</a><a href="#companies"><span>▤</span>الجهات</a><a href="#mail"><span>✉</span>البريد</a><a href="#settings"><span>⚙</span>الإعدادات</a></nav>
+<nav><a href="#"><span>⌂</span>الرئيسية</a><a href="#companies-sec"><span>▤</span>الجهات</a><a href="#mail"><span>✉</span>البريد</a><a href="#settings"><span>⚙</span>الإعدادات</a></nav>
 <script>
 const key='shams_companies_v1';
 function render(){let arr=JSON.parse(localStorage.getItem(key)||'[]');document.getElementById('companies').innerHTML=arr.map(x=>`<div class="row"><span>${escapeHtml(x.name)}</span><span class="tag">${escapeHtml(x.status)}</span></div>`).join('');}
