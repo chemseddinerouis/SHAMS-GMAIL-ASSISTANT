@@ -20,8 +20,8 @@ section{background:var(--panel);border:1px solid var(--line);border-radius:16px;
 h3{font-size:16px;margin:0 0 13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
 .tag{font-size:11px;border-radius:20px;padding:5px 9px;background:#26364b;color:#d8e3f1;white-space:nowrap}.tag.good{background:#173e35;color:#9de0c6}.tag.wait{background:#493b20;color:#f2d38b}
 button{border:0;border-radius:11px;padding:12px 15px;font:inherit;font-weight:650;cursor:pointer;background:var(--gold);color:#171717;width:100%;margin-top:10px}
-button.secondary{background:#26364b;color:#f3f5f8;border:1px solid #40536d}
-.small{font-size:12px;color:var(--muted);line-height:1.7}.email{direction:ltr;text-align:left;display:block;overflow-wrap:anywhere;color:#f0d58e}
+button.secondary{background:#173e35;color:#9de0c6;border:1px solid #2b6658}
+.small{font-size:12px;color:var(--muted);line-height:1.7}.email{direction:ltr;text-align:left;display:block;overflow-wrap:anywhere;color:#f0d58e;margin-bottom:8px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#101827;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:3}
 nav a{color:var(--muted);font-size:11px;text-decoration:none;text-align:center}nav a span{display:block;font-size:19px;margin-bottom:3px}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1726;color:white;font:inherit;margin:7px 0}
@@ -31,31 +31,32 @@ footer{text-align:center;color:#718198;font-size:11px;padding:22px}
 <body>
 <header><div class="brand"><div class="sun">☼</div><div><h1>SHAMS</h1><div class="sub">المساعد الشخصي لمشروع الثلاثية</div></div></div></header>
 <main>
-<div class="welcome"><h2>مرحباً بك في شمس</h2><p>مركز متابعة المراسلات المهنية الخاصة بمشروع قُداة – المهند – تيودور. هذه نسخة الواجهة الأولية؛ لم يتم ربط Gmail بعد.</p></div>
+<div class="welcome"><h2>مرحباً بك في شمس</h2><p>مركز متابعة المراسلات المهنية الخاصة بمشروع قُداة – المهند – تيودور. تم ربط المساعد بحساب Gmail بنجاح.</p></div>
 <div class="grid">
-<div class="stat"><b id="inboxCount">—</b><span>رسائل Gmail</span></div>
+<div class="stat"><b id="inboxCount">مربوط</b><span>حالة Gmail</span></div>
 <div class="stat"><b id="positiveCount">0</b><span>ردود إيجابية مسجلة</span></div>
 <div class="stat"><b id="ndaCount">0</b><span>طلبات NDA</span></div>
 <div class="stat"><b id="meetCount">0</b><span>اجتماعات Google Meet</span></div>
 </div>
+<section id="mail"><h3>البريد الإلكتروني المربوط</h3>
+<span class="email">rouischemseddine@gmail.com</span>
+<p class="small">تم ربط حسابك بشكل آمن وخاص بك وحدك. اضغط على الزر أدناه لعرض رسائلك الأخيرة والرد عليها مباشرة.</p>
+<button class="secondary" onclick="window.location.href='https://script.google.com/macros/s/AKfycbyS-05kkQTd0lnzvmoqv6bf2vzR8EVRYfk7lfpMCta7GFlb4ixU7-qxx4djBRHS67P4xg/exec'">فتح مساعد Gmail المربوط ✉</button>
+</section>
 <section><h3>حالة المراسلات</h3>
 <div class="row"><span>ردود إيجابية</span><span class="tag good">تحتاج متابعة</span></div>
 <div class="row"><span>ردود سلبية</span><span class="tag">مؤرشفة</span></div>
 <div class="row"><span>بانتظار الرد</span><span class="tag wait">قيد الانتظار</span></div>
-<p class="small">ستُحدّث هذه المؤشرات تلقائياً بعد إعداد الربط الآمن بحساب Gmail.</p></section>
+</section>
 <section id="companies-sec"><h3>الجهات والشركات</h3><p class="small">سجل موحّد للجهات التي تم التواصل معها، مع حالة كل جهة وآخر مراسلة.</p>
 <input id="company" placeholder="اسم الشركة أو الجهة">
 <input id="status" placeholder="الحالة: بانتظار الرد / إيجابي / سلبي">
 <button onclick="addCompany()">إضافة جهة إلى السجل</button>
 <div id="companies"></div></section>
-<section id="mail"><h3>ربط البريد الإلكتروني</h3>
-<span class="email">rouischemseddine@gmail.com</span>
-<p class="small">لم يُطلب منك إدخال كلمة مرور Gmail هنا. سنضيف تسجيل الدخول الرسمي من Google عبر OAuth بعد إعداد مشروع Google Cloud والتحقق من الصلاحيات.</p>
-<button class="secondary" onclick="alert('سيُفعّل ربط Google بعد إعداد OAuth الآمن. لا تدخل كلمة مرورك في هذه النسخة.')">إعداد ربط Gmail — غير مفعّل بعد</button></section>
-<section id="settings"><h3>اللغات</h3><div class="row"><span>واجهة التطبيق</span><span class="tag good">العربية</span></div><div class="row"><span>محتوى الرسائل</span><span class="tag">العربية · English · Français</span></div><p class="small">ميزة الترجمة ستُضاف في مرحلة ربط البريد.</p></section>
-<footer>SHAMS · QUDAT Trilogy Project · نسخة أولية</footer>
+<section id="settings"><h3>اللغات</h3><div class="row"><span>واجهة التطبيق</span><span class="tag good">العربية</span></div><div class="row"><span>محتوى الرسائل</span><span class="tag">العربية · English · Français</span></div></section>
+<footer>SHAMS · QUDAT Trilogy Project · مربوط بـ Gmail</footer>
 </main>
-<nav><a href="#"><span>⌂</span>الرئيسية</a><a href="#companies-sec"><span>▤</span>الجهات</a><a href="#mail"><span>✉</span>البريد</a><a href="#settings"><span>⚙</span>الإعدادات</a></nav>
+<nav><a href="#"><span>⌂</span>الرئيسية</a><a href="#mail"><span>✉</span>البريد</a><a href="#companies-sec"><span>▤</span>الجهات</a><a href="#settings"><span>⚙</span>الإعدادات</a></nav>
 <script>
 const key='shams_companies_v1';
 function render(){let arr=JSON.parse(localStorage.getItem(key)||'[]');document.getElementById('companies').innerHTML=arr.map(x=>`<div class="row"><span>${escapeHtml(x.name)}</span><span class="tag">${escapeHtml(x.status)}</span></div>`).join('');}
