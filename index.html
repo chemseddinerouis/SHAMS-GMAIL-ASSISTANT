@@ -59,7 +59,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:22px}
 <script>
 const key='shams_companies_v1';
 function render(){let arr=JSON.parse(localStorage.getItem(key)||'[]');document.getElementById('companies').innerHTML=arr.map(x=>`<div class="row"><span>${escapeHtml(x.name)}</span><span class="tag">${escapeHtml(x.status)}</span></div>`).join('');}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function addCompany(){let n=document.getElementById('company').value.trim(),s=document.getElementById('status').value.trim()||'بانتظار الرد';if(!n){alert('اكتب اسم الجهة أولاً');return;}let a=JSON.parse(localStorage.getItem(key)||'[]');a.unshift({name:n,status:s});localStorage.setItem(key,JSON.stringify(a));document.getElementById('company').value='';document.getElementById('status').value='';render();}
 render();
 if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
