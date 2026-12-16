@@ -34,7 +34,8 @@ function getEmailById(threadId) {
       to: msg.getTo(),
       date: Utilities.formatDate(msg.getDate(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'),
       subject: msg.getSubject() || '(دون موضوع)',
-      body: msg.getPlainBody()
+      body: msg.getPlainBody(),
+      htmlBody: msg.getBody()
     };
   });
 }
