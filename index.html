@@ -2,68 +2,162 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>SHAMS | مساعد مشروع الثلاثية</title>
+<title>SHAMS | مساعد Gmail</title>
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--gold:#d9b45b;--muted:#aab7c9;--white:#f7f8fb;--line:#2b3b52}
+:root{--bg:#0b1220;--panel:#131f31;--gold:#d9b45b;--muted:#aab7c9;--line:#2b3b52;--white:#f7f8fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111d30,#080d17 70%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{padding:25px 20px 18px;background:#101827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
-.brand{display:flex;align-items:center;gap:12px}.sun{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffe7a0 0 24%,#d9b45b 25% 42%,#78551b 43% 48%,transparent 50%);color:#1a1b20;font-size:23px}
-h1{font-size:23px;margin:0;letter-spacing:2px;color:var(--gold)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
-main{max-width:760px;margin:auto;padding:18px 15px 90px}.welcome{padding:18px;border:1px solid #5b4a29;background:linear-gradient(130deg,#26334a,#172235);border-radius:18px;margin-bottom:16px}
-.welcome h2{font-size:19px;margin:0 0 7px}.welcome p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:15px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{display:block;font-size:25px;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
-section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
-h3{font-size:16px;margin:0 0 13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
-.tag{font-size:11px;border-radius:20px;padding:5px 9px;background:#26364b;color:#d8e3f1;white-space:nowrap}.tag.good{background:#173e35;color:#9de0c6}.tag.wait{background:#493b20;color:#f2d38b}
-button{border:0;border-radius:11px;padding:12px 15px;font:inherit;font-weight:650;cursor:pointer;background:var(--gold);color:#171717;width:100%;margin-top:10px}
-button.secondary{background:#173e35;color:#9de0c6;border:1px solid #2b6658}
-.small{font-size:12px;color:var(--muted);line-height:1.7}.email{direction:ltr;text-align:left;display:block;overflow-wrap:anywhere;color:#f0d58e;margin-bottom:8px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#101827;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:3}
-nav a{color:var(--muted);font-size:11px;text-decoration:none;text-align:center}nav a span{display:block;font-size:19px;margin-bottom:3px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1726;color:white;font:inherit;margin:7px 0}
-footer{text-align:center;color:#718198;font-size:11px;padding:22px}
+header{padding:20px;background:#101827;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.sun{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#d9b45b;color:#171717;font-size:25px}
+h1{font-size:22px;margin:0;color:var(--gold)}.sub,.small{color:var(--muted);font-size:12px;line-height:1.7}
+main{max-width:780px;margin:auto;padding:16px 14px 60px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:13px 0}
+h2{font-size:17px;margin:0 0 12px}button{border:0;border-radius:10px;padding:12px 15px;font:inherit;font-weight:650;cursor:pointer;background:var(--gold);color:#171717;margin-top:8px;width:100%}
+button.secondary{background:#26364b;color:white;border:1px solid #40536d}button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1726;color:white;font:inherit;margin:6px 0}textarea{min-height:110px;resize:vertical}
+#status{padding:10px;border-radius:9px;background:#202d40;color:#f3d88f;font-size:13px;line-height:1.6}
+.mail{padding:12px 2px;border-top:1px solid var(--line);cursor:pointer}.mail:first-child{border-top:0}.mail strong{display:block}.mail .meta{font-size:11px;color:var(--muted);margin-top:4px}.snippet{font-size:12px;color:#d0d8e4;margin-top:5px;line-height:1.6}
+#messageBody{white-space:pre-wrap;overflow-wrap:anywhere;direction:auto;line-height:1.8;font-size:14px;max-height:50vh;overflow:auto}
+.hidden{display:none!important}.actions{display:flex;gap:8px}.actions button{flex:1}.email{direction:ltr;text-align:left;overflow-wrap:anywhere;color:#f0d58e}
+footer{text-align:center;color:#718198;font-size:11px;padding:20px}
 </style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
-<header><div class="brand"><div class="sun">☼</div><div><h1>SHAMS</h1><div class="sub">المساعد الشخصي لمشروع الثلاثية</div></div></div></header>
+<header><div class="brand"><div class="sun">☼</div><div><h1>SHAMS</h1><div class="sub">مساعد المراسلات المهنية</div></div></div></header>
 <main>
-<div class="welcome"><h2>مرحباً بك في شمس</h2><p>مركز متابعة المراسلات المهنية الخاصة بمشروع قُداة – المهند – تيودور. تم ربط المساعد بحساب Gmail بنجاح.</p></div>
-<div class="grid">
-<div class="stat"><b id="inboxCount">مربوط</b><span>حالة Gmail</span></div>
-<div class="stat"><b id="positiveCount">0</b><span>ردود إيجابية مسجلة</span></div>
-<div class="stat"><b id="ndaCount">0</b><span>طلبات NDA</span></div>
-<div class="stat"><b id="meetCount">0</b><span>اجتماعات Google Meet</span></div>
+<section class="panel">
+<h2>ربط حساب Gmail</h2>
+<div class="email">rouischemseddine@gmail.com</div>
+<p class="small">الاتصال يتم عبر صفحة Google الرسمية. لا تدخل كلمة مرورك داخل SHAMS ولا تشارك رمز الدخول مع أي شخص.</p>
+<label class="small" for="clientId">معرّف OAuth Client ID من Google Cloud</label>
+<input id="clientId" type="text" dir="ltr" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off">
+<button id="connectBtn" type="button">الاتصال الآمن بـ Gmail</button>
+<div id="status" role="status" aria-live="polite">حالة الاتصال: غير متصل.</div>
+<div class="actions"><button id="refreshBtn" class="secondary hidden" type="button">تحديث الرسائل</button><button id="disconnectBtn" class="secondary hidden" type="button">قطع الاتصال</button></div>
+</section>
+<section class="panel">
+<h2>صندوق الوارد</h2>
+<div id="mailList" class="small">اربط حساب Gmail لعرض الرسائل هنا.</div>
+</section>
+<section class="panel hidden" id="reader">
+<div class="actions"><button id="backBtn" class="secondary" type="button">العودة للقائمة</button></div>
+<h2 id="subject"></h2>
+<div id="sender" class="small"></div>
+<div id="date" class="small"></div>
+<hr style="border-color:#2b3b52">
+<div id="messageBody"></div>
+<div id="replyArea" class="hidden">
+<h2 style="margin-top:18px">الرد على الرسالة</h2>
+<textarea id="replyText" placeholder="اكتب ردك هنا..."></textarea>
+<button id="sendBtn" type="button">إرسال الرد عبر Gmail</button>
 </div>
-<section id="mail"><h3>البريد الإلكتروني المربوط</h3>
-<span class="email">rouischemseddine@gmail.com</span>
-<p class="small">تم ربط حسابك بشكل آمن وخاص بك وحدك. اضغط على الزر أدناه لعرض رسائلك الأخيرة والرد عليها مباشرة.</p>
-<button class="secondary" onclick="window.location.href='https://script.google.com/macros/s/AKfycbxH9GvcDXnjOqfVvMXWQCMFGNtqGVD-QhLBCeJ0nr6z4IXqv2uPHEBO6orFrgxfmZP42w/exec'">فتح مساعد Gmail المربوط ✉</button>
 </section>
-<section><h3>حالة المراسلات</h3>
-<div class="row"><span>ردود إيجابية</span><span class="tag good">تحتاج متابعة</span></div>
-<div class="row"><span>ردود سلبية</span><span class="tag">مؤرشفة</span></div>
-<div class="row"><span>بانتظار الرد</span><span class="tag wait">قيد الانتظار</span></div>
+<section class="panel">
+<h2>ملاحظات إعداد Google</h2>
+<p class="small">يلزم إعداد OAuth Client ID من نوع Web application في Google Cloud، وتفعيل Gmail API، وإضافة عنوان الموقع ضمن Authorized JavaScript origins. بعد ذلك أدخل Client ID أعلاه. لا تضع Client Secret في التطبيق.</p>
 </section>
-<section id="companies-sec"><h3>الجهات والشركات</h3><p class="small">سجل موحّد للجهات التي تم التواصل معها، مع حالة كل جهة وآخر مراسلة.</p>
-<input id="company" placeholder="اسم الشركة أو الجهة">
-<input id="status" placeholder="الحالة: بانتظار الرد / إيجابي / سلبي">
-<button onclick="addCompany()">إضافة جهة إلى السجل</button>
-<div id="companies"></div></section>
-<section id="settings"><h3>اللغات</h3><div class="row"><span>واجهة التطبيق</span><span class="tag good">العربية</span></div><div class="row"><span>محتوى الرسائل</span><span class="tag">العربية · English · Français</span></div></section>
-<footer>SHAMS · QUDAT Trilogy Project · مربوط بـ Gmail</footer>
+<footer>SHAMS · QUDAT – AL-MUHANNAD – TÉODORE</footer>
 </main>
-<nav><a href="#"><span>⌂</span>الرئيسية</a><a href="#mail"><span>✉</span>البريد</a><a href="#companies-sec"><span>▤</span>الجهات</a><a href="#settings"><span>⚙</span>الإعدادات</a></nav>
 <script>
-const key='shams_companies_v1';
-function render(){let arr=JSON.parse(localStorage.getItem(key)||'[]');document.getElementById('companies').innerHTML=arr.map(x=>`<div class="row"><span>${escapeHtml(x.name)}</span><span class="tag">${escapeHtml(x.status)}</span></div>`).join('');}
-function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function addCompany(){let n=document.getElementById('company').value.trim(),s=document.getElementById('status').value.trim()||'بانتظار الرد';if(!n){alert('اكتب اسم الجهة أولاً');return;}let a=JSON.parse(localStorage.getItem(key)||'[]');a.unshift({name:n,status:s});localStorage.setItem(key,JSON.stringify(a));document.getElementById('company').value='';document.getElementById('status').value='';render();}
-render();
-if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const $=id=>document.getElementById(id);
+const CLIENT_KEY='shams_google_oauth_client_id';
+const SCOPES='https://www.googleapis.com/auth/gmail.modify https://www.googleapis.com/auth/gmail.send';
+let tokenClient=null,accessToken=null,currentMessage=null,messages=[];
+$('clientId').value=localStorage.getItem(CLIENT_KEY)||'';
+function status(s){$('status').textContent=s}
+function headersOf(payload){return payload?.headers||[]}
+function header(payload,name){const h=headersOf(payload).find(x=>x.name?.toLowerCase()===name.toLowerCase());return h?.value||''}
+function decodeBase64Url(data){
+  if(!data)return '';
+  const normalized=data.replace(/-/g,'+').replace(/_/g,'/');
+  const binary=atob(normalized.padEnd(Math.ceil(normalized.length/4)*4,'='));
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  try{return new TextDecoder('utf-8').decode(bytes)}catch{return binary}
+}
+function collectParts(part,out){
+  if(!part)return;
+  if(part.mimeType==='text/plain'&&part.body?.data)out.push(decodeBase64Url(part.body.data));
+  for(const p of (part.parts||[]))collectParts(p,out);
+}
+function messageText(m){
+  const chunks=[];collectParts(m.payload,chunks);
+  if(chunks.length)return chunks.join('\n\n');
+  if(m.payload?.body?.data)return decodeBase64Url(m.payload.body.data);
+  return m.snippet||'لا يتوفر نص قابل للعرض لهذه الرسالة.';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function api(path,options={}){
+  const r=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/'+path,{...options,headers:{Authorization:'Bearer '+accessToken,'Content-Type':'application/json',...(options.headers||{})}});
+  if(!r.ok){let msg='خطأ Gmail HTTP '+r.status;try{const j=await r.json();msg=j.error?.message||msg}catch{};if(r.status===401){accessToken=null;showDisconnected()}throw new Error(msg)}
+  return r.status===204?null:r.json();
+}
+function showConnected(){
+  $('refreshBtn').classList.remove('hidden');$('disconnectBtn').classList.remove('hidden');
+}
+function showDisconnected(){
+  $('refreshBtn').classList.add('hidden');$('disconnectBtn').classList.add('hidden');
+  $('mailList').textContent='اربط حساب Gmail لعرض الرسائل هنا.';
+}
+function connect(){
+  const clientId=$('clientId').value.trim();
+  if(!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(clientId)){status('أدخل OAuth Client ID صحيحاً من نوع Web application.');return}
+  if(!window.google?.accounts?.oauth2){status('خدمة Google لم تجهز بعد. انتظر قليلاً ثم أعد المحاولة.');return}
+  localStorage.setItem(CLIENT_KEY,clientId);
+  tokenClient=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:SCOPES,callback:async response=>{
+    if(response.error){status('لم يكتمل التفويض: '+response.error);return}
+    accessToken=response.access_token;showConnected();status('تم التفويض. جارٍ تحميل صندوق الوارد...');await loadInbox();
+  },error_callback:e=>status('تعذر فتح نافذة Google: '+(e.message||e.type||'خطأ'))});
+  tokenClient.requestAccessToken({prompt:'consent'});
+}
+async function loadInbox(){
+  if(!accessToken){status('اربط Gmail أولاً.');return}
+  $('mailList').textContent='جارٍ تحميل الرسائل...';
+  try{
+    const data=await api('messages?maxResults=25&labelIds=INBOX');
+    const ids=data.messages||[];messages=await Promise.all(ids.map(x=>api('messages/'+encodeURIComponent(x.id)+'?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date')));
+    if(!messages.length){$('mailList').textContent='صندوق الوارد فارغ.';status('تم الاتصال بنجاح. لا توجد رسائل واردة.');return}
+    $('mailList').innerHTML=messages.map((m,i)=>'<div class="mail" data-index="'+i+'"><strong>'+esc(header(m.payload,'Subject')||'(دون موضوع)')+'</strong><div class="meta">'+esc(header(m.payload,'From'))+' · '+esc(header(m.payload,'Date'))+'</div><div class="snippet">'+esc(m.snippet||'')+'</div></div>').join('');
+    $('mailList').querySelectorAll('.mail').forEach(el=>el.addEventListener('click',()=>openMessage(Number(el.dataset.index))));
+    status('تم الاتصال. عدد الرسائل المعروضة: '+messages.length);
+  }catch(e){$('mailList').textContent='تعذر تحميل الرسائل.';status(e.message)}
+}
+async function openMessage(i){
+  try{
+    const m=await api('messages/'+encodeURIComponent(messages[i].id)+'?format=full');
+    currentMessage=m;$('subject').textContent=header(m.payload,'Subject')||'(دون موضوع)';
+    $('sender').textContent='من: '+header(m.payload,'From');$('date').textContent=header(m.payload,'Date');
+    $('messageBody').textContent=messageText(m);
+    $('reader').classList.remove('hidden');$('replyArea').classList.remove('hidden');$('replyText').value='';
+    window.scrollTo({top:$('reader').offsetTop-10,behavior:'smooth'});
+  }catch(e){status('تعذر فتح الرسالة: '+e.message)}
+}
+function base64UrlUtf8(str){const bytes=new TextEncoder().encode(str);let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function sendReply(){
+  if(!currentMessage||!accessToken)return;
+  const body=$('replyText').value.trim();if(!body){status('اكتب نص الرد أولاً.');return}
+  const to=header(currentMessage.payload,'Reply-To')||header(currentMessage.payload,'From');
+  const subject=header(currentMessage.payload,'Subject')||'';
+  const replySubject=/^re:/i.test(subject)?subject:'Re: '+subject;
+  const messageId=header(currentMessage.payload,'Message-ID');
+  const references=[header(currentMessage.payload,'References'),messageId].filter(Boolean).join(' ').trim();
+  const lines=['To: '+to,'Subject: '+replySubject,'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: 8bit'];
+  if(messageId)lines.push('In-Reply-To: '+messageId);
+  if(references)lines.push('References: '+references);
+  const raw=base64UrlUtf8(lines.join('\r\n')+'\r\n\r\n'+body);
+  $('sendBtn').disabled=true;status('جارٍ إرسال الرد...');
+  try{
+    await api('messages/send',{method:'POST',body:JSON.stringify({raw,threadId:currentMessage.threadId})});
+    $('replyText').value='';status('تم إرسال الرد بنجاح عبر Gmail.');await loadInbox();
+  }catch(e){status('لم يتم إرسال الرد: '+e.message)}
+  finally{$('sendBtn').disabled=false}
+}
+$('connectBtn').addEventListener('click',connect);
+$('refreshBtn').addEventListener('click',loadInbox);
+$('sendBtn').addEventListener('click',sendReply);
+$('backBtn').addEventListener('click',()=>{$('reader').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})});
+$('disconnectBtn').addEventListener('click',()=>{if(accessToken&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(accessToken,()=>{});accessToken=null;currentMessage=null;showDisconnected();$('reader').classList.add('hidden');status('تم قطع الاتصال من هذه الجلسة.');});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-</body></html>
-
+</body>
+</html>
