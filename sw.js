@@ -1,4 +1,4 @@
-const CACHE = 'shams-shell-v2';
+const CACHE = 'shams-shell-v3';
 const ASSETS = [
   './',
   './index.html',
