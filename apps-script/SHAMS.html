@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHAMS | مساعد Gmail</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f31;--gold:#d9b45b;--muted:#aab7c9;--line:#2b3b52;--white:#f7f8fb}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111d30,#080d17 70%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:18px;background:#101827;border-bottom:1px solid var(--line)}h1{font-size:22px;margin:0;color:var(--gold)}main{max-width:780px;margin:auto;padding:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+button{border:0;border-radius:10px;padding:12px 15px;font:inherit;font-weight:650;cursor:pointer;background:var(--gold);color:#171717;margin:5px 0;width:100%}
+button.secondary{background:#26364b;color:white;border:1px solid #40536d}
+#status{padding:10px;border-radius:9px;background:#202d40;color:#f3d88f;font-size:13px;line-height:1.6}
+.mail{padding:12px 2px;border-top:1px solid var(--line);cursor:pointer}.mail strong{display:block}.meta,.small{font-size:12px;color:var(--muted);line-height:1.7}.snippet{font-size:12px;color:#d0d8e4;margin-top:5px;line-height:1.6}
+#messages{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:14px}.message{border-top:1px solid var(--line);padding:12px 0}
+textarea{width:100%;min-height:120px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1726;color:white;font:inherit}
+.hidden{display:none!important}
+</style></head>
+<body><header><h1>☼ SHAMS</h1><div class="small">مساعد المراسلات المهنية · rouischemseddine@gmail.com</div></header>
+<main>
+<section class="panel"><h2>صندوق الوارد</h2><div id="status">جارٍ الاتصال بحساب Google...</div><button id="refresh">تحديث الرسائل</button><div id="list" class="small">جارٍ تحميل الرسائل...</div></section>
+<section class="panel hidden" id="reader"><button class="secondary" id="back">العودة إلى القائمة</button><h2 id="subject"></h2><div id="messages"></div><h3>الرد على المحادثة</h3><textarea id="reply" placeholder="اكتب ردك هنا..."></textarea><button id="send">إرسال الرد عبر Gmail</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let selectedThread=null;
+function setStatus(t){$('status').textContent=t}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function load(){setStatus('جارٍ تحميل الرسائل...');$('list').textContent='جارٍ التحميل...';google.script.run.withSuccessHandler(rows=>{if(!rows||!rows.length){$('list').textContent='لا توجد رسائل في صندوق الوارد.';setStatus('تم الاتصال بحساب Gmail.');return} $('list').innerHTML=rows.map((m,i)=>'<div class="mail" data-i="'+i+'"><strong>'+esc(m.subject)+'</strong><div class="meta">'+esc(m.from)+' · '+esc(m.date)+(m.unread?' · غير مقروءة':'')+'</div><div class="snippet">'+esc(m.snippet)+'</div></div>').join('');$('list').querySelectorAll('.mail').forEach(el=>el.onclick=()=>open(rows[Number(el.dataset.i)]));setStatus('تم تحميل '+rows.length+' رسالة.');}).withFailureHandler(e=>{setStatus('تعذر تحميل الرسائل: '+e.message);$('list').textContent='حدث خطأ أثناء تحميل الرسائل.';}).getRecentEmails()}
+function open(row){selectedThread=row.threadId;setStatus('جارٍ فتح المحادثة...');google.script.run.withSuccessHandler(items=>{$('subject').textContent=row.subject;$('messages').innerHTML=items.map(m=>'<div class="message"><div class="meta">من: '+esc(m.from)+' · '+esc(m.date)+'</div><div class="small">إلى: '+esc(m.to)+'</div><p>'+esc(m.body)+'</p></div>').join('');$('reader').classList.remove('hidden');window.scrollTo(0,$('reader').offsetTop);setStatus('تم فتح المحادثة كاملة.');}).withFailureHandler(e=>setStatus('تعذر فتح الرسالة: '+e.message)).getEmailById(selectedThread)}
+$('refresh').onclick=load;$('back').onclick=()=>$('reader').classList.add('hidden');
+$('send').onclick=()=>{const body=$('reply').value.trim();if(!selectedThread||!body){setStatus('اختر محادثة واكتب الرد أولاً.');return}$('send').disabled=true;setStatus('جارٍ إرسال الرد...');google.script.run.withSuccessHandler(r=>{$('reply').value='';$('send').disabled=false;setStatus(r.message);load();}).withFailureHandler(e=>{$('send').disabled=false;setStatus('لم يتم إرسال الرد: '+e.message);}).sendReply(selectedThread,body)};
+load();
+</script></body></html>
