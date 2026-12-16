@@ -54,8 +54,11 @@ footer{text-align:center;color:#718198;font-size:11px;padding:20px}
 </div>
 </section>
 <section class="panel">
-<h2>ملاحظات إعداد Google</h2>
-<p class="small">يلزم إعداد OAuth Client ID من نوع Web application في Google Cloud، وتفعيل Gmail API، وإضافة عنوان الموقع ضمن Authorized JavaScript origins. بعد ذلك أدخل Client ID أعلاه. لا تضع Client Secret في التطبيق.</p>
+<h2>إعداد الربط المجاني</h2>
+<p class="small">استخدم إعداد Google الرسمي المسمى Personal mode (للاستخدام الشخصي). هذا المسار ينشئ OAuth Client ID لحسابك دون طلب التحقق التجاري من التطبيق. اختر Web application، ثم أضف هذا العنوان ضمن Authorized JavaScript origins:</p>
+<div class="email">https://chemseddinerouis.github.io</div>
+<a href="https://console.cloud.google.com/auth/overview/personal" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#d9b45b;color:#171717;border-radius:10px;padding:12px 15px;font-weight:650;margin-top:10px">فتح إعداد Google الشخصي</a>
+<p class="small">بعد الإنشاء انسخ Client ID فقط إلى الخانة أعلى الصفحة. لا تضع Client Secret هنا ولا ترسله لأحد. إذا ظهرت مطالبة ببطاقة أو دفع، توقف ولا توافق عليها. قد تحتاج إلى تفعيل Gmail API من مكتبة Google APIs؛ لا تفعّل أي خدمة مدفوعة.</p>
 </section>
 <footer>SHAMS · QUDAT – AL-MUHANNAD – TÉODORE</footer>
 </main>
